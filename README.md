@@ -36,6 +36,12 @@ Depois abra [http://127.0.0.1:8788/](http://127.0.0.1:8788/). A versão estátic
 .venv/bin/python scripts/exportar_docs.py
 ```
 
+## Links desta edição
+
+- Repositório: https://github.com/carrgust/lastro
+- Demo pública (GitHub Pages, sem login): https://carrgust.github.io/lastro/
+- Vídeo (cerca de 2 minutos e 12 segundos): https://carrgust.github.io/lastro/video/lastro-demo.mp4
+
 ## Licença
 
 MIT. Ver [LICENSE](LICENSE).
