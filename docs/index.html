@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lastro — laudo de safra que acompanha a CPR</title>
+  <meta name="description" content="Demo com dados sintéticos: motor determinístico de evidências por talhão, rascunho de laudo e ART simulada. O laudo não é lastro jurídico da CPR.">
+  <link rel="stylesheet" href="static/style.css">
+</head>
+<body>
+  <a class="pular" href="#conteudo">Pular para o conteúdo</a>
+  <header class="topo">
+    <div class="topo-linha">
+      <div class="marca">
+        <p class="marca-nome">Lastro</p>
+        <p class="marca-sub">Laudo de safra, por talhão, para acompanhar a CPR</p>
+      </div>
+      <p class="selo" title="Todos os imóveis, profissionais e números desta tela são exemplo">Demo com dados sintéticos</p>
+    </div>
+  </header>
+
+  <main id="conteudo">
+    <section class="faixa-aviso" aria-label="Aviso sobre dados e sobre o papel do laudo">
+      <p><strong>Esta tela usa só dados sintéticos de exemplo.</strong> Não há imóvel, produtor, profissional ou operação de crédito reais.</p>
+      <p>O monitoramento por satélite já é obrigatório no crédito rural acima de 300 ha desde março de 2026 (Resolução CMN 5.267). Falta um laudo padronizado, auditável por talhão, com responsabilidade profissional via ART. O Lastro produz esse laudo para acompanhar a CPR registrada (B3/CERC) e servir a credor, securitizadora e seguradora. <strong>Este laudo não é lastro jurídico da CPR.</strong></p>
+    </section>
+
+    <section class="barra-talhao" id="talhao">
+      <label for="seletor-talhao">Talhão de exemplo</label>
+      <select id="seletor-talhao"></select>
+      <p id="resumo-talhao" class="resumo-talhao"></p>
+    </section>
+
+    <section class="numeros" id="numeros" aria-label="Projeção do motor">
+      <article class="cartao numero" id="card-prod">
+        <h2>Produtividade projetada</h2>
+        <p class="cifra" id="cifra-prod">—</p>
+        <p class="apoio" id="apoio-prod"></p>
+      </article>
+      <article class="cartao numero" id="card-risco">
+        <h2>Risco calculado</h2>
+        <p class="cifra" id="cifra-risco">—</p>
+        <p class="apoio" id="apoio-risco"></p>
+      </article>
+      <article class="cartao numero formula">
+        <h2>De onde vêm os números</h2>
+        <p id="texto-formula"></p>
+        <p class="aviso-fino">Hipótese de engenharia da demo, calculada em Python puro. A IA de linguagem não entra nesta conta.</p>
+      </article>
+    </section>
+
+    <section class="cartao" id="grafo-sec">
+      <h2>Grafo de evidências por hectare</h2>
+      <p class="intro">Cada fonte pública (MapBiomas, Sentinel/NDVI, CAR e ZARC) liga-se às regras do motor e, delas, às conclusões. A cor segue o status da regra: ok, atenção, alerta ou inconclusivo.</p>
+      <div id="grafo" class="grafo" role="img" aria-label="Grafo de evidências do talhão"></div>
+    </section>
+
+    <section class="cartao" id="regras-sec">
+      <h2>Regras do motor e tokens de evidência</h2>
+      <p class="intro">Token, aqui, é uma unidade estruturada de evidência (regra, fonte, data e resultado). <strong>Não é criptoativo</strong> e não serve para captar recursos.</p>
+      <div class="tabela-wrap">
+        <table id="tabela-regras">
+          <thead>
+            <tr>
+              <th>Regra</th>
+              <th>Fonte</th>
+              <th>Status</th>
+              <th>Detalhe</th>
+              <th>Token</th>
+            </tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="duas-colunas">
+      <article class="cartao laudo" id="laudo-sec">
+        <h2>Rascunho do laudo</h2>
+        <p class="aviso-laudo" id="aviso-laudo"></p>
+        <div id="laudo-texto" class="folha"></div>
+      </article>
+      <article class="cartao art" id="art-sec">
+        <h2>Agrônomo com CREA e ART (simulado)</h2>
+        <p class="intro">Um profissional habilitado revisa o pacote e assina a ART. Nesta demo a assinatura é fictícia. Não há responsabilidade técnica real.</p>
+        <form id="form-art">
+          <label>Nome (sintético)
+            <input id="art-nome" name="nome" maxlength="120" value="Ana Souza (agrônoma sintético)" required>
+          </label>
+          <label>CREA (sintético)
+            <input id="art-crea" name="crea" maxlength="80" value="CREA-GO 000000/D (sintético)" required>
+          </label>
+          <label>Parecer
+            <textarea id="art-parecer" name="parecer" rows="5" maxlength="2000" required>Revisei o pacote de evidências sintéticas deste talhão de exemplo e concordo com o registro das regras, apenas para esta demonstração.</textarea>
+          </label>
+          <button type="submit" id="btn-assinar">Revisar e assinar a ART (simulado)</button>
+        </form>
+        <div id="lastro-caixa" class="lastro-caixa" hidden>
+          <h3>Tokens de evidência no laudo que acompanha a CPR</h3>
+          <p id="lastro-mensagem"></p>
+          <p class="aviso-fino">O pacote abaixo não é criptoativo e <strong>não é lastro jurídico</strong> da CPR. Ele documenta evidências auditáveis para credor, securitizadora e seguradora.</p>
+          <dl id="lastro-dados"></dl>
+        </div>
+      </article>
+    </section>
+  </main>
+
+  <footer>
+    <p>Hack Brasil 2026, trilha Pagamentos e finanças. Código sob licença MIT. Demo pública sem login e sem instalação.</p>
+  </footer>
+  <script src="static/app.js"></script>
+</body>
+</html>

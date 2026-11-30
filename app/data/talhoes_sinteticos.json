@@ -1,0 +1,103 @@
+{
+  "aviso": "DADOS SINTÉTICOS DE EXEMPLO. Não representam um imóvel, um produtor, um profissional ou uma operação de crédito reais.",
+  "padrao": "soja-ok",
+  "talhoes": [
+    {
+      "id": "TALHAO-DEMO-001",
+      "chave": "soja-ok",
+      "nome": "Talhão Norte (exemplo sintético)",
+      "municipio_sintetico": "Rio Verde do Cerrado",
+      "uf_sintetica": "GO",
+      "area_ha": 12.4,
+      "cultura": "soja",
+      "ciclo": "medio",
+      "solo_textura": "media",
+      "data_plantio": "2025-11-08",
+      "safra": "2025/2026",
+      "car": {
+        "recibo_sintetico": "CAR-EXEMPLO-000001",
+        "contido_no_imovel": true,
+        "fracao_fora": 0.0,
+        "sobreposicao_app_ha": 0.0,
+        "sobreposicao_reserva_legal_ha": 0.0
+      },
+      "mapbiomas": {
+        "classe_predominante": "agricultura_anual",
+        "classe_esperada_cultura": "agricultura_anual",
+        "ano_recente": 2024,
+        "historico": [
+          {"ano": 2022, "classe": "agricultura_anual"},
+          {"ano": 2023, "classe": "agricultura_anual"},
+          {"ano": 2024, "classe": "agricultura_anual"}
+        ]
+      },
+      "sentinel": {
+        "ndvi_minimo_cenas_validas": 4,
+        "cenas": [
+          {"data": "2025-10-15", "ndvi": 0.28, "nuvem": 0.05, "valida": true},
+          {"data": "2025-11-10", "ndvi": 0.35, "nuvem": 0.08, "valida": true},
+          {"data": "2025-11-26", "ndvi": 0.52, "nuvem": 0.04, "valida": true},
+          {"data": "2025-12-12", "ndvi": 0.68, "nuvem": 0.12, "valida": true},
+          {"data": "2025-12-28", "ndvi": 0.74, "nuvem": 0.06, "valida": true},
+          {"data": "2026-01-13", "ndvi": 0.71, "nuvem": 0.20, "valida": true},
+          {"data": "2026-01-29", "ndvi": 0.58, "nuvem": 0.10, "valida": true},
+          {"data": "2026-02-14", "ndvi": null, "nuvem": 0.85, "valida": false}
+        ]
+      },
+      "zarc": {
+        "portaria_sintetica": "PORTARIA-ZARC-EXEMPLO-001/2025",
+        "janela_inicio": "2025-10-01",
+        "janela_fim": "2025-12-15",
+        "classe_risco": "20",
+        "classes_possiveis": ["20", "30", "40"]
+      }
+    },
+    {
+      "id": "TALHAO-DEMO-002",
+      "chave": "milho-alerta",
+      "nome": "Talhão Ribeirão (exemplo sintético com alertas)",
+      "municipio_sintetico": "Santa Luz do Vale",
+      "uf_sintetica": "MT",
+      "area_ha": 8.0,
+      "cultura": "milho",
+      "ciclo": "safrinha",
+      "solo_textura": "arenosa",
+      "data_plantio": "2026-03-20",
+      "safra": "2025/2026",
+      "car": {
+        "recibo_sintetico": "CAR-EXEMPLO-000002",
+        "contido_no_imovel": true,
+        "fracao_fora": 0.015,
+        "sobreposicao_app_ha": 0.6,
+        "sobreposicao_reserva_legal_ha": 0.0
+      },
+      "mapbiomas": {
+        "classe_predominante": "pastagem",
+        "classe_esperada_cultura": "agricultura_anual",
+        "ano_recente": 2024,
+        "historico": [
+          {"ano": 2022, "classe": "vegetacao_nativa"},
+          {"ano": 2023, "classe": "pastagem"},
+          {"ano": 2024, "classe": "pastagem"}
+        ]
+      },
+      "sentinel": {
+        "ndvi_minimo_cenas_validas": 4,
+        "cenas": [
+          {"data": "2026-03-22", "ndvi": 0.22, "nuvem": 0.10, "valida": true},
+          {"data": "2026-04-07", "ndvi": 0.24, "nuvem": 0.18, "valida": true},
+          {"data": "2026-04-23", "ndvi": 0.27, "nuvem": 0.25, "valida": true},
+          {"data": "2026-05-09", "ndvi": 0.21, "nuvem": 0.12, "valida": true},
+          {"data": "2026-05-25", "ndvi": null, "nuvem": 0.92, "valida": false}
+        ]
+      },
+      "zarc": {
+        "portaria_sintetica": "PORTARIA-ZARC-EXEMPLO-002/2026",
+        "janela_inicio": "2026-01-15",
+        "janela_fim": "2026-02-28",
+        "classe_risco": "40",
+        "classes_possiveis": ["20", "30", "40"]
+      }
+    }
+  ]
+}

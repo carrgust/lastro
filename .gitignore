@@ -1,0 +1,11 @@
+.venv/
+__pycache__/
+**/__pycache__/
+.pytest_cache/
+*.pyc
+.DS_Store
+scratch/
+tmp-video/
+*.aiff
+*.wav
+.codex/

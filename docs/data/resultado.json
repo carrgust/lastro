@@ -1,0 +1,1834 @@
+{
+  "aviso_sintetico": "DADOS SINTÉTICOS DE EXEMPLO. Não representam um imóvel, um produtor, um profissional ou uma operação de crédito reais.",
+  "padrao": "soja-ok",
+  "resultados": [
+    {
+      "aviso_sintetico": "DADOS SINTÉTICOS DE EXEMPLO. Não representam um imóvel, um produtor, um profissional ou uma operação de crédito reais.",
+      "padrao": "soja-ok",
+      "talhoes_disponiveis": [
+        {
+          "chave": "soja-ok",
+          "id": "TALHAO-DEMO-001",
+          "nome": "Talhão Norte (exemplo sintético)",
+          "cultura": "soja"
+        },
+        {
+          "chave": "milho-alerta",
+          "id": "TALHAO-DEMO-002",
+          "nome": "Talhão Ribeirão (exemplo sintético com alertas)",
+          "cultura": "milho"
+        }
+      ],
+      "avaliacao": {
+        "aviso_sintetico": "DADOS SINTÉTICOS DE EXEMPLO. Não representam um imóvel, um produtor, um profissional ou uma operação de crédito reais.",
+        "aviso_token": "Token, neste sistema, é uma unidade estruturada de evidência (regra, fonte, data e resultado). Não é criptoativo e não serve para captar recursos.",
+        "versao_motor": "1.0.0",
+        "versao_regras": "1.0.0",
+        "talhao": {
+          "id": "TALHAO-DEMO-001",
+          "nome": "Talhão Norte (exemplo sintético)",
+          "municipio_sintetico": "Rio Verde do Cerrado",
+          "uf_sintetica": "GO",
+          "area_ha": 12.4,
+          "cultura": "soja",
+          "ciclo": "medio",
+          "solo_textura": "media",
+          "data_plantio": "2025-11-08",
+          "safra": "2025/2026"
+        },
+        "regras": [
+          {
+            "id": "L-CAR-01",
+            "nome": "Contenção do talhão no imóvel",
+            "fonte": "CAR",
+            "status": "ok",
+            "valor_observado": {
+              "contido_no_imovel": true,
+              "fracao_fora": 0.0
+            },
+            "limiar": {
+              "fracao_fora_atencao": 0.0,
+              "fracao_fora_alerta": 0.02
+            },
+            "detalhe": "O polígono do talhão está contido no perímetro sintético do imóvel no CAR.",
+            "evidencias": [
+              "CAR-EXEMPLO-000001"
+            ]
+          },
+          {
+            "id": "L-CAR-02",
+            "nome": "Sobreposição com temas ambientais do CAR",
+            "fonte": "CAR",
+            "status": "ok",
+            "valor_observado": {
+              "sobreposicao_app_ha": 0.0,
+              "sobreposicao_reserva_legal_ha": 0.0,
+              "fracao_sobreposta": 0.0
+            },
+            "limiar": {
+              "fracao_alerta": 0.1
+            },
+            "detalhe": "Não há sobreposição declarada com APP ou Reserva Legal no cadastro sintético.",
+            "evidencias": [
+              "CAR-EXEMPLO-000001"
+            ]
+          },
+          {
+            "id": "L-MB-01",
+            "nome": "Classe de cobertura versus cultura declarada",
+            "fonte": "MapBiomas",
+            "status": "ok",
+            "valor_observado": {
+              "classe_predominante": "agricultura_anual",
+              "ano_recente": 2024
+            },
+            "limiar": {
+              "classe_esperada": "agricultura_anual"
+            },
+            "detalhe": "A classe predominante (agricultura_anual) é compatível com a cultura declarada.",
+            "evidencias": [
+              "MapBiomas 2024"
+            ]
+          },
+          {
+            "id": "L-MB-02",
+            "nome": "Mudança de cobertura no histórico",
+            "fonte": "MapBiomas",
+            "status": "ok",
+            "valor_observado": {
+              "classes": [
+                "agricultura_anual",
+                "agricultura_anual",
+                "agricultura_anual"
+              ],
+              "mudancas": []
+            },
+            "limiar": {
+              "alerta": "conversao de vegetacao nativa para agricultura"
+            },
+            "detalhe": "Não há mudança de classe no histórico sintético do MapBiomas.",
+            "evidencias": [
+              "2022:agricultura_anual",
+              "2023:agricultura_anual",
+              "2024:agricultura_anual"
+            ]
+          },
+          {
+            "id": "L-S2-01",
+            "nome": "Série NDVI da safra",
+            "fonte": "Sentinel",
+            "status": "ok",
+            "valor_observado": {
+              "cenas_totais": 8,
+              "cenas_validas": 7,
+              "minimo_exigido": 4,
+              "ndvi_pico": 0.74,
+              "ndvi_medio": 0.5514,
+              "primeira_cena": "2025-10-15",
+              "ultima_cena": "2026-01-29",
+              "serie": [
+                {
+                  "data": "2025-10-15",
+                  "ndvi": 0.28
+                },
+                {
+                  "data": "2025-11-10",
+                  "ndvi": 0.35
+                },
+                {
+                  "data": "2025-11-26",
+                  "ndvi": 0.52
+                },
+                {
+                  "data": "2025-12-12",
+                  "ndvi": 0.68
+                },
+                {
+                  "data": "2025-12-28",
+                  "ndvi": 0.74
+                },
+                {
+                  "data": "2026-01-13",
+                  "ndvi": 0.71
+                },
+                {
+                  "data": "2026-01-29",
+                  "ndvi": 0.58
+                }
+              ]
+            },
+            "limiar": {
+              "cenas_validas_minimas": 4,
+              "nuvem_maxima": 0.3
+            },
+            "detalhe": "Série NDVI com 7 cenas válidas (mínimo 4). Pico 0.74.",
+            "evidencias": [
+              "2025-10-15:0.28",
+              "2025-11-10:0.35",
+              "2025-11-26:0.52",
+              "2025-12-12:0.68",
+              "2025-12-28:0.74",
+              "2026-01-13:0.71",
+              "2026-01-29:0.58"
+            ]
+          },
+          {
+            "id": "L-S2-02",
+            "nome": "Consistência fenológica do NDVI",
+            "fonte": "Sentinel",
+            "status": "ok",
+            "valor_observado": {
+              "ndvi_pico": 0.74,
+              "ndvi_max_apos_estabelecimento": 0.74,
+              "dias_estabelecimento": 40
+            },
+            "limiar": {
+              "dias_estabelecimento": 40,
+              "ndvi_estabelecido": 0.45,
+              "ndvi_pico_ok": 0.6
+            },
+            "detalhe": "A curva é compatível com o estabelecimento da cultura: pico 0.74, limiar de pico 0.6 (hipótese da demo).",
+            "evidencias": [
+              "2025-10-15:0.28",
+              "2025-11-10:0.35",
+              "2025-11-26:0.52",
+              "2025-12-12:0.68",
+              "2025-12-28:0.74",
+              "2026-01-13:0.71",
+              "2026-01-29:0.58"
+            ]
+          },
+          {
+            "id": "L-S2-03",
+            "nome": "Qualidade da observação (nuvem e lacunas)",
+            "fonte": "Sentinel",
+            "status": "ok",
+            "valor_observado": {
+              "cenas_validas": 7,
+              "cenas_totais": 8
+            },
+            "limiar": {
+              "minimo": 4,
+              "nuvem_maxima": 0.3
+            },
+            "detalhe": "Qualidade de observação suficiente: 7 cenas válidas.",
+            "evidencias": [
+              "validas=7",
+              "totais=8"
+            ]
+          },
+          {
+            "id": "L-ZARC-01",
+            "nome": "Janela de plantio do ZARC",
+            "fonte": "ZARC",
+            "status": "ok",
+            "valor_observado": {
+              "data_plantio": "2025-11-08",
+              "dentro_da_janela": true
+            },
+            "limiar": {
+              "janela_inicio": "2025-10-01",
+              "janela_fim": "2025-12-15"
+            },
+            "detalhe": "A data de plantio declarada (2025-11-08) está dentro da janela sintética 2025-10-01 a 2025-12-15.",
+            "evidencias": [
+              "PORTARIA-ZARC-EXEMPLO-001/2025"
+            ]
+          },
+          {
+            "id": "L-ZARC-02",
+            "nome": "Classe de risco climático do ZARC",
+            "fonte": "ZARC",
+            "status": "ok",
+            "valor_observado": {
+              "classe_risco": "20"
+            },
+            "limiar": {
+              "classes_possiveis": [
+                "20",
+                "30",
+                "40"
+              ]
+            },
+            "detalhe": "Classe de risco climático sintética 20 (menor entre as classes da demo).",
+            "evidencias": [
+              "PORTARIA-ZARC-EXEMPLO-001/2025"
+            ]
+          },
+          {
+            "id": "L-INT-01",
+            "nome": "Consistência cruzada das evidências",
+            "fonte": "Integração",
+            "status": "ok",
+            "valor_observado": {
+              "contagem": {
+                "ok": 9,
+                "atencao": 0,
+                "alerta": 0,
+                "inconclusivo": 0
+              },
+              "conflito_zarc_ok_ndvi_alerta": false
+            },
+            "limiar": null,
+            "detalhe": "As regras individuais não apontaram alerta nem lacuna.",
+            "evidencias": [
+              "L-CAR-01",
+              "L-CAR-02",
+              "L-MB-01",
+              "L-MB-02",
+              "L-S2-01",
+              "L-S2-02",
+              "L-S2-03",
+              "L-ZARC-01",
+              "L-ZARC-02"
+            ]
+          }
+        ],
+        "produtividade": {
+          "status": "calculado",
+          "unidade": "sc/ha",
+          "produtividade_sc_ha": 53.52,
+          "producao_total_sc": 663.65,
+          "area_ha": 12.4,
+          "ndvi_pico": 0.74,
+          "valor_bruto_antes_do_recorte": 53.52,
+          "formula": "produtividade_sc_ha = base + fator_ndvi * ndvi_pico, com recorte [minimo, maximo]",
+          "parametros_hipotese": {
+            "base": 18.0,
+            "fator_ndvi": 48.0,
+            "minimo": 15.0,
+            "maximo": 75.0,
+            "unidade": "sc/ha"
+          },
+          "aviso": "Hipótese de engenharia da demo, não é coeficiente agronômico oficial nem garantia de safra."
+        },
+        "risco": {
+          "pontos": 10,
+          "classe": "baixo",
+          "composicao": [
+            {
+              "origem": "ZARC classe 20",
+              "pontos": 10
+            }
+          ],
+          "faixas": {
+            "baixo": "[0, 25)",
+            "moderado": "[25, 50)",
+            "alto": "[50, 100]"
+          },
+          "aviso": "Escala da demo, hipótese de engenharia. Não é rating de crédito nem prêmio de seguro."
+        },
+        "tokens": [
+          {
+            "tipo": "unidade_de_evidencia",
+            "aviso": "Token, neste sistema, é uma unidade estruturada de evidência (regra, fonte, data e resultado). Não é criptoativo e não serve para captar recursos.",
+            "talhao_id": "TALHAO-DEMO-001",
+            "regra": "L-CAR-01",
+            "fonte": "CAR",
+            "status": "ok",
+            "valor_observado": {
+              "contido_no_imovel": true,
+              "fracao_fora": 0.0
+            },
+            "versao_regras": "1.0.0",
+            "id": "EVD-TALHAO-DEMO-001-L-CAR-01",
+            "detalhe": "O polígono do talhão está contido no perímetro sintético do imóvel no CAR.",
+            "hash": "55aa3b77b8c880b0b951fa1e607e831e45ca33e2b2630c7343d8425370fd2208"
+          },
+          {
+            "tipo": "unidade_de_evidencia",
+            "aviso": "Token, neste sistema, é uma unidade estruturada de evidência (regra, fonte, data e resultado). Não é criptoativo e não serve para captar recursos.",
+            "talhao_id": "TALHAO-DEMO-001",
+            "regra": "L-CAR-02",
+            "fonte": "CAR",
+            "status": "ok",
+            "valor_observado": {
+              "sobreposicao_app_ha": 0.0,
+              "sobreposicao_reserva_legal_ha": 0.0,
+              "fracao_sobreposta": 0.0
+            },
+            "versao_regras": "1.0.0",
+            "id": "EVD-TALHAO-DEMO-001-L-CAR-02",
+            "detalhe": "Não há sobreposição declarada com APP ou Reserva Legal no cadastro sintético.",
+            "hash": "ab113f66f2006bab070b6158a53135129da8c40af752938fcb45e6facba6d123"
+          },
+          {
+            "tipo": "unidade_de_evidencia",
+            "aviso": "Token, neste sistema, é uma unidade estruturada de evidência (regra, fonte, data e resultado). Não é criptoativo e não serve para captar recursos.",
+            "talhao_id": "TALHAO-DEMO-001",
+            "regra": "L-MB-01",
+            "fonte": "MapBiomas",
+            "status": "ok",
+            "valor_observado": {
+              "classe_predominante": "agricultura_anual",
+              "ano_recente": 2024
+            },
+            "versao_regras": "1.0.0",
+            "id": "EVD-TALHAO-DEMO-001-L-MB-01",
+            "detalhe": "A classe predominante (agricultura_anual) é compatível com a cultura declarada.",
+            "hash": "5dac06a964aa3fe1b633bb3389fe3a47e39dd168445993029494a569fa1defdd"
+          },
+          {
+            "tipo": "unidade_de_evidencia",
+            "aviso": "Token, neste sistema, é uma unidade estruturada de evidência (regra, fonte, data e resultado). Não é criptoativo e não serve para captar recursos.",
+            "talhao_id": "TALHAO-DEMO-001",
+            "regra": "L-MB-02",
+            "fonte": "MapBiomas",
+            "status": "ok",
+            "valor_observado": {
+              "classes": [
+                "agricultura_anual",
+                "agricultura_anual",
+                "agricultura_anual"
+              ],
+              "mudancas": []
+            },
+            "versao_regras": "1.0.0",
+            "id": "EVD-TALHAO-DEMO-001-L-MB-02",
+            "detalhe": "Não há mudança de classe no histórico sintético do MapBiomas.",
+            "hash": "1cf3664773f433958fc408aae8017777f99ba2cc16a27257b6bc9f110ec3021f"
+          },
+          {
+            "tipo": "unidade_de_evidencia",
+            "aviso": "Token, neste sistema, é uma unidade estruturada de evidência (regra, fonte, data e resultado). Não é criptoativo e não serve para captar recursos.",
+            "talhao_id": "TALHAO-DEMO-001",
+            "regra": "L-S2-01",
+            "fonte": "Sentinel",
+            "status": "ok",
+            "valor_observado": {
+              "cenas_totais": 8,
+              "cenas_validas": 7,
+              "minimo_exigido": 4,
+              "ndvi_pico": 0.74,
+              "ndvi_medio": 0.5514,
+              "primeira_cena": "2025-10-15",
+              "ultima_cena": "2026-01-29",
+              "serie": [
+                {
+                  "data": "2025-10-15",
+                  "ndvi": 0.28
+                },
+                {
+                  "data": "2025-11-10",
+                  "ndvi": 0.35
+                },
+                {
+                  "data": "2025-11-26",
+                  "ndvi": 0.52
+                },
+                {
+                  "data": "2025-12-12",
+                  "ndvi": 0.68
+                },
+                {
+                  "data": "2025-12-28",
+                  "ndvi": 0.74
+                },
+                {
+                  "data": "2026-01-13",
+                  "ndvi": 0.71
+                },
+                {
+                  "data": "2026-01-29",
+                  "ndvi": 0.58
+                }
+              ]
+            },
+            "versao_regras": "1.0.0",
+            "id": "EVD-TALHAO-DEMO-001-L-S2-01",
+            "detalhe": "Série NDVI com 7 cenas válidas (mínimo 4). Pico 0.74.",
+            "hash": "04bb768f442b26dc8a4256eaf6946dfa9de3eaf9a51f3f62489a2da71eac6e0a"
+          },
+          {
+            "tipo": "unidade_de_evidencia",
+            "aviso": "Token, neste sistema, é uma unidade estruturada de evidência (regra, fonte, data e resultado). Não é criptoativo e não serve para captar recursos.",
+            "talhao_id": "TALHAO-DEMO-001",
+            "regra": "L-S2-02",
+            "fonte": "Sentinel",
+            "status": "ok",
+            "valor_observado": {
+              "ndvi_pico": 0.74,
+              "ndvi_max_apos_estabelecimento": 0.74,
+              "dias_estabelecimento": 40
+            },
+            "versao_regras": "1.0.0",
+            "id": "EVD-TALHAO-DEMO-001-L-S2-02",
+            "detalhe": "A curva é compatível com o estabelecimento da cultura: pico 0.74, limiar de pico 0.6 (hipótese da demo).",
+            "hash": "0531c16172cc4c806992ba49e94e0b99c505166581c5410016a644ebea3dfa12"
+          },
+          {
+            "tipo": "unidade_de_evidencia",
+            "aviso": "Token, neste sistema, é uma unidade estruturada de evidência (regra, fonte, data e resultado). Não é criptoativo e não serve para captar recursos.",
+            "talhao_id": "TALHAO-DEMO-001",
+            "regra": "L-S2-03",
+            "fonte": "Sentinel",
+            "status": "ok",
+            "valor_observado": {
+              "cenas_validas": 7,
+              "cenas_totais": 8
+            },
+            "versao_regras": "1.0.0",
+            "id": "EVD-TALHAO-DEMO-001-L-S2-03",
+            "detalhe": "Qualidade de observação suficiente: 7 cenas válidas.",
+            "hash": "eab9db580d5d7168735c0be9a90df39d6f02888bdd9a17c4ff550bc54dba4671"
+          },
+          {
+            "tipo": "unidade_de_evidencia",
+            "aviso": "Token, neste sistema, é uma unidade estruturada de evidência (regra, fonte, data e resultado). Não é criptoativo e não serve para captar recursos.",
+            "talhao_id": "TALHAO-DEMO-001",
+            "regra": "L-ZARC-01",
+            "fonte": "ZARC",
+            "status": "ok",
+            "valor_observado": {
+              "data_plantio": "2025-11-08",
+              "dentro_da_janela": true
+            },
+            "versao_regras": "1.0.0",
+            "id": "EVD-TALHAO-DEMO-001-L-ZARC-01",
+            "detalhe": "A data de plantio declarada (2025-11-08) está dentro da janela sintética 2025-10-01 a 2025-12-15.",
+            "hash": "f502391b359eae7997609a6a2598c85ae7abb348e8adcf2d24ae7fffdf933d42"
+          },
+          {
+            "tipo": "unidade_de_evidencia",
+            "aviso": "Token, neste sistema, é uma unidade estruturada de evidência (regra, fonte, data e resultado). Não é criptoativo e não serve para captar recursos.",
+            "talhao_id": "TALHAO-DEMO-001",
+            "regra": "L-ZARC-02",
+            "fonte": "ZARC",
+            "status": "ok",
+            "valor_observado": {
+              "classe_risco": "20"
+            },
+            "versao_regras": "1.0.0",
+            "id": "EVD-TALHAO-DEMO-001-L-ZARC-02",
+            "detalhe": "Classe de risco climático sintética 20 (menor entre as classes da demo).",
+            "hash": "8812992af704fc46ba624e6306b63e4e7fe3fc0d1cf1bd5175fcc4a703c2e20d"
+          },
+          {
+            "tipo": "unidade_de_evidencia",
+            "aviso": "Token, neste sistema, é uma unidade estruturada de evidência (regra, fonte, data e resultado). Não é criptoativo e não serve para captar recursos.",
+            "talhao_id": "TALHAO-DEMO-001",
+            "regra": "L-INT-01",
+            "fonte": "Integração",
+            "status": "ok",
+            "valor_observado": {
+              "contagem": {
+                "ok": 9,
+                "atencao": 0,
+                "alerta": 0,
+                "inconclusivo": 0
+              },
+              "conflito_zarc_ok_ndvi_alerta": false
+            },
+            "versao_regras": "1.0.0",
+            "id": "EVD-TALHAO-DEMO-001-L-INT-01",
+            "detalhe": "As regras individuais não apontaram alerta nem lacuna.",
+            "hash": "62020bc4a0a61b1379c122b191b52fedab5cc4ba044a222b27148dc3d52baf86"
+          }
+        ],
+        "grafo": {
+          "nos": [
+            {
+              "id": "src-car",
+              "rotulo": "CAR / SICAR",
+              "tipo": "fonte",
+              "fonte": "CAR"
+            },
+            {
+              "id": "src-mapbiomas",
+              "rotulo": "MapBiomas",
+              "tipo": "fonte",
+              "fonte": "MapBiomas"
+            },
+            {
+              "id": "src-sentinel",
+              "rotulo": "Sentinel / NDVI",
+              "tipo": "fonte",
+              "fonte": "Sentinel"
+            },
+            {
+              "id": "src-zarc",
+              "rotulo": "ZARC",
+              "tipo": "fonte",
+              "fonte": "ZARC"
+            },
+            {
+              "id": "reg-L-CAR-01",
+              "rotulo": "L-CAR-01",
+              "tipo": "regra",
+              "fonte": "CAR",
+              "status": "ok",
+              "nome": "Contenção do talhão no imóvel"
+            },
+            {
+              "id": "reg-L-CAR-02",
+              "rotulo": "L-CAR-02",
+              "tipo": "regra",
+              "fonte": "CAR",
+              "status": "ok",
+              "nome": "Sobreposição com temas ambientais do CAR"
+            },
+            {
+              "id": "reg-L-MB-01",
+              "rotulo": "L-MB-01",
+              "tipo": "regra",
+              "fonte": "MapBiomas",
+              "status": "ok",
+              "nome": "Classe de cobertura versus cultura declarada"
+            },
+            {
+              "id": "reg-L-MB-02",
+              "rotulo": "L-MB-02",
+              "tipo": "regra",
+              "fonte": "MapBiomas",
+              "status": "ok",
+              "nome": "Mudança de cobertura no histórico"
+            },
+            {
+              "id": "reg-L-S2-01",
+              "rotulo": "L-S2-01",
+              "tipo": "regra",
+              "fonte": "Sentinel",
+              "status": "ok",
+              "nome": "Série NDVI da safra"
+            },
+            {
+              "id": "reg-L-S2-02",
+              "rotulo": "L-S2-02",
+              "tipo": "regra",
+              "fonte": "Sentinel",
+              "status": "ok",
+              "nome": "Consistência fenológica do NDVI"
+            },
+            {
+              "id": "reg-L-S2-03",
+              "rotulo": "L-S2-03",
+              "tipo": "regra",
+              "fonte": "Sentinel",
+              "status": "ok",
+              "nome": "Qualidade da observação (nuvem e lacunas)"
+            },
+            {
+              "id": "reg-L-ZARC-01",
+              "rotulo": "L-ZARC-01",
+              "tipo": "regra",
+              "fonte": "ZARC",
+              "status": "ok",
+              "nome": "Janela de plantio do ZARC"
+            },
+            {
+              "id": "reg-L-ZARC-02",
+              "rotulo": "L-ZARC-02",
+              "tipo": "regra",
+              "fonte": "ZARC",
+              "status": "ok",
+              "nome": "Classe de risco climático do ZARC"
+            },
+            {
+              "id": "reg-L-INT-01",
+              "rotulo": "L-INT-01",
+              "tipo": "regra",
+              "fonte": "Integração",
+              "status": "ok",
+              "nome": "Consistência cruzada das evidências"
+            },
+            {
+              "id": "conc-prod",
+              "rotulo": "Produtividade",
+              "tipo": "conclusao"
+            },
+            {
+              "id": "conc-risco",
+              "rotulo": "Risco",
+              "tipo": "conclusao"
+            },
+            {
+              "id": "conc-lastro",
+              "rotulo": "Laudo que acompanha a CPR",
+              "tipo": "conclusao"
+            }
+          ],
+          "arestas": [
+            {
+              "de": "src-car",
+              "para": "reg-L-CAR-01"
+            },
+            {
+              "de": "src-car",
+              "para": "reg-L-CAR-02"
+            },
+            {
+              "de": "src-mapbiomas",
+              "para": "reg-L-MB-01"
+            },
+            {
+              "de": "src-mapbiomas",
+              "para": "reg-L-MB-02"
+            },
+            {
+              "de": "src-sentinel",
+              "para": "reg-L-S2-01"
+            },
+            {
+              "de": "src-sentinel",
+              "para": "reg-L-S2-02"
+            },
+            {
+              "de": "src-sentinel",
+              "para": "reg-L-S2-03"
+            },
+            {
+              "de": "src-zarc",
+              "para": "reg-L-ZARC-01"
+            },
+            {
+              "de": "src-zarc",
+              "para": "reg-L-ZARC-02"
+            },
+            {
+              "de": "reg-L-CAR-01",
+              "para": "reg-L-INT-01"
+            },
+            {
+              "de": "reg-L-CAR-02",
+              "para": "reg-L-INT-01"
+            },
+            {
+              "de": "reg-L-MB-01",
+              "para": "reg-L-INT-01"
+            },
+            {
+              "de": "reg-L-MB-02",
+              "para": "reg-L-INT-01"
+            },
+            {
+              "de": "reg-L-S2-01",
+              "para": "reg-L-INT-01"
+            },
+            {
+              "de": "reg-L-S2-02",
+              "para": "reg-L-INT-01"
+            },
+            {
+              "de": "reg-L-S2-03",
+              "para": "reg-L-INT-01"
+            },
+            {
+              "de": "reg-L-ZARC-01",
+              "para": "reg-L-INT-01"
+            },
+            {
+              "de": "reg-L-ZARC-02",
+              "para": "reg-L-INT-01"
+            },
+            {
+              "de": "reg-L-CAR-01",
+              "para": "conc-risco"
+            },
+            {
+              "de": "reg-L-CAR-01",
+              "para": "conc-lastro"
+            },
+            {
+              "de": "reg-L-CAR-02",
+              "para": "conc-risco"
+            },
+            {
+              "de": "reg-L-CAR-02",
+              "para": "conc-lastro"
+            },
+            {
+              "de": "reg-L-MB-01",
+              "para": "conc-lastro"
+            },
+            {
+              "de": "reg-L-MB-02",
+              "para": "conc-lastro"
+            },
+            {
+              "de": "reg-L-S2-01",
+              "para": "conc-prod"
+            },
+            {
+              "de": "reg-L-S2-01",
+              "para": "conc-lastro"
+            },
+            {
+              "de": "reg-L-S2-02",
+              "para": "conc-prod"
+            },
+            {
+              "de": "reg-L-S2-02",
+              "para": "conc-risco"
+            },
+            {
+              "de": "reg-L-S2-02",
+              "para": "conc-lastro"
+            },
+            {
+              "de": "reg-L-S2-03",
+              "para": "conc-prod"
+            },
+            {
+              "de": "reg-L-S2-03",
+              "para": "conc-lastro"
+            },
+            {
+              "de": "reg-L-ZARC-01",
+              "para": "conc-risco"
+            },
+            {
+              "de": "reg-L-ZARC-01",
+              "para": "conc-lastro"
+            },
+            {
+              "de": "reg-L-ZARC-02",
+              "para": "conc-risco"
+            },
+            {
+              "de": "reg-L-ZARC-02",
+              "para": "conc-lastro"
+            },
+            {
+              "de": "reg-L-INT-01",
+              "para": "conc-risco"
+            },
+            {
+              "de": "reg-L-INT-01",
+              "para": "conc-lastro"
+            },
+            {
+              "de": "conc-prod",
+              "para": "conc-lastro"
+            },
+            {
+              "de": "conc-risco",
+              "para": "conc-lastro"
+            }
+          ]
+        },
+        "completude": {
+          "regras_total": 10,
+          "regras_concluidas": 10,
+          "fracao": 1.0
+        },
+        "hash_pacote": "0061f7955ef070c2f2057d06754bbe04fbc3e404c50a5c5fac647358bf21a1ff"
+      },
+      "laudo": {
+        "chave": "soja-ok",
+        "arquivo": "soja-ok.md",
+        "origem": "arquivo_estatico",
+        "aviso": "Este texto foi redigido previamente por um modelo de linguagem a partir do pacote de evidências do motor determinístico e gravado em arquivo. A demo não chama API de linguagem. Todos os números vêm do motor.",
+        "texto": "> **Dados sintéticos de exemplo.** Não há imóvel, produtor ou profissional reais. Este rascunho foi redigido por um modelo de linguagem somente a partir do pacote do motor determinístico. Todos os números da análise do talhão vêm do motor. A IA não decide.\n\n# Rascunho de laudo de monitoramento por talhão\n\n## Finalidade\n\nSegundo o enquadramento regulatório informado para este rascunho, o monitoramento por satélite é obrigatório no crédito rural acima de 300 ha desde março de 2026, conforme a Resolução CMN 5.267. Falta um laudo padronizado e auditável por talhão, com responsabilidade profissional formalizada por Anotação de Responsabilidade Técnica (ART).\n\nO laudo foi concebido para acompanhar a CPR registrada (B3/CERC) e servir de apoio à análise do credor, da securitizadora e da seguradora. **O laudo não é lastro jurídico da CPR e não constitui garantia.**\n\n## Identificação do talhão\n\n`TALHAO-DEMO-001` · Talhão Norte (exemplo sintético) · Rio Verde do Cerrado, GO (município sintético). Área de **12,4 ha**, cultivada com soja de ciclo médio em solo de textura média. Plantio declarado em **2025-11-08**, safra **2025/2026**.\n\n## Resultados do motor\n\n- `L-CAR-01` · `ok` · CAR. O polígono está contido no perímetro sintético do imóvel. A fração fora do perímetro é 0,0.\n- `L-CAR-02` · `ok` · CAR. O cadastro sintético registra 0,0 ha de sobreposição com Área de Preservação Permanente (APP) e 0,0 ha com Reserva Legal.\n- `L-MB-01` · `ok` · MapBiomas. A classe predominante em 2024, `agricultura_anual`, é compatível com a cultura declarada.\n- `L-MB-02` · `ok` · MapBiomas. O histórico sintético mantém a classe `agricultura_anual`, sem mudança registrada.\n- `L-S2-01` · `ok` · Sentinel. A série de NDVI tem 7 cenas válidas de 8, com mínimo exigido de 4. Entre 2025-10-15 e 2026-01-29, a média foi 0,5514 e o pico foi 0,74.\n- `L-S2-02` · `ok` · Sentinel. O motor classificou a curva como compatível com o estabelecimento da cultura. O pico de 0,74 superou o limiar de 0,6 adotado na demo.\n- `L-S2-03` · `ok` · Sentinel. O motor considerou suficiente a qualidade da observação, com 7 cenas válidas.\n- `L-ZARC-01` · `ok` · ZARC. O plantio declarado em 2025-11-08 está dentro da janela sintética de 2025-10-01 a 2025-12-15.\n- `L-ZARC-02` · `ok` · ZARC. Classe sintética de risco climático 20, a menor da demo.\n- `L-INT-01` · `ok` · Integração. As regras individuais não apontaram alerta nem lacuna.\n\nO pacote registra **10 de 10 regras concluídas**.\n\n## Produtividade e risco\n\n**Produtividade (`calculado`).** O motor aplica `base + fator_ndvi × NDVI de pico`, com recorte entre o mínimo e o máximo. Com base 18,0, fator 48,0 e pico 0,74, o valor bruto foi **53,52 sc/ha**. O recorte de 15,0 a 75,0 sc/ha manteve o resultado. A produção total estimada foi **663,65 sc**.\n\n**Risco.** A pontuação registrada corresponde à soma das contribuições até o teto de 100 pontos. A única contribuição é a classe 20 do ZARC, com **10 pontos**. O motor classificou o risco como **baixo**, faixa `[0, 25)`.\n\nA produtividade e a pontuação de risco são hipóteses de engenharia da demo, sem valor de coeficiente agronômico oficial, garantia de safra, rating de crédito ou prêmio de seguro.\n\n## Rastreabilidade e responsabilidade\n\nToken significa unidade de evidência, não criptoativo.\n\n`hash_pacote` `0061f7955ef070c2f2057d06754bbe04fbc3e404c50a5c5fac647358bf21a1ff`\n\nNa operação real, a emissão da ART cabe a um engenheiro agrônomo com registro no CREA. Nesta demo, qualquer assinatura é simulada.\n"
+      },
+      "lastro_simulado": {
+        "tipo": "laudo_que_acompanha_cpr",
+        "nao_e_criptoativo": true,
+        "nao_e_lastro_juridico": true,
+        "aviso": "Token, neste sistema, é uma unidade estruturada de evidência (regra, fonte, data e resultado). Não é criptoativo e não serve para captar recursos. O laudo acompanha a CPR registrada e não é lastro jurídico do título.",
+        "talhao_id": "TALHAO-DEMO-001",
+        "hash_pacote": "0061f7955ef070c2f2057d06754bbe04fbc3e404c50a5c5fac647358bf21a1ff",
+        "tokens": [
+          {
+            "id": "EVD-TALHAO-DEMO-001-L-CAR-01",
+            "hash": "55aa3b77b8c880b0b951fa1e607e831e45ca33e2b2630c7343d8425370fd2208",
+            "regra": "L-CAR-01",
+            "status": "ok"
+          },
+          {
+            "id": "EVD-TALHAO-DEMO-001-L-CAR-02",
+            "hash": "ab113f66f2006bab070b6158a53135129da8c40af752938fcb45e6facba6d123",
+            "regra": "L-CAR-02",
+            "status": "ok"
+          },
+          {
+            "id": "EVD-TALHAO-DEMO-001-L-MB-01",
+            "hash": "5dac06a964aa3fe1b633bb3389fe3a47e39dd168445993029494a569fa1defdd",
+            "regra": "L-MB-01",
+            "status": "ok"
+          },
+          {
+            "id": "EVD-TALHAO-DEMO-001-L-MB-02",
+            "hash": "1cf3664773f433958fc408aae8017777f99ba2cc16a27257b6bc9f110ec3021f",
+            "regra": "L-MB-02",
+            "status": "ok"
+          },
+          {
+            "id": "EVD-TALHAO-DEMO-001-L-S2-01",
+            "hash": "04bb768f442b26dc8a4256eaf6946dfa9de3eaf9a51f3f62489a2da71eac6e0a",
+            "regra": "L-S2-01",
+            "status": "ok"
+          },
+          {
+            "id": "EVD-TALHAO-DEMO-001-L-S2-02",
+            "hash": "0531c16172cc4c806992ba49e94e0b99c505166581c5410016a644ebea3dfa12",
+            "regra": "L-S2-02",
+            "status": "ok"
+          },
+          {
+            "id": "EVD-TALHAO-DEMO-001-L-S2-03",
+            "hash": "eab9db580d5d7168735c0be9a90df39d6f02888bdd9a17c4ff550bc54dba4671",
+            "regra": "L-S2-03",
+            "status": "ok"
+          },
+          {
+            "id": "EVD-TALHAO-DEMO-001-L-ZARC-01",
+            "hash": "f502391b359eae7997609a6a2598c85ae7abb348e8adcf2d24ae7fffdf933d42",
+            "regra": "L-ZARC-01",
+            "status": "ok"
+          },
+          {
+            "id": "EVD-TALHAO-DEMO-001-L-ZARC-02",
+            "hash": "8812992af704fc46ba624e6306b63e4e7fe3fc0d1cf1bd5175fcc4a703c2e20d",
+            "regra": "L-ZARC-02",
+            "status": "ok"
+          },
+          {
+            "id": "EVD-TALHAO-DEMO-001-L-INT-01",
+            "hash": "62020bc4a0a61b1379c122b191b52fedab5cc4ba044a222b27148dc3d52baf86",
+            "regra": "L-INT-01",
+            "status": "ok"
+          }
+        ],
+        "produtividade_sc_ha": 53.52,
+        "risco_pontos": 10,
+        "art": {
+          "aviso": "ART SIMULADA. Não há responsabilidade técnica real. Nome, CREA e número são fictícios.",
+          "simulada": true,
+          "numero_sintetico": "ART-TALHAO-DEMO-001-2026",
+          "profissional_sintetico": "Ana Souza (agrônoma sintético)",
+          "crea_sintetico": "CREA-GO 000000/D (sintético)",
+          "parecer": "Revisei o pacote de evidências sintéticas deste talhão de exemplo e concordo com o registro das regras, apenas para esta demonstração.",
+          "data_assinatura": "2026-11-30",
+          "hash_pacote": "0061f7955ef070c2f2057d06754bbe04fbc3e404c50a5c5fac647358bf21a1ff"
+        },
+        "hash_lastro": "d9c91eb94ad10d587a1ea89c44eae1dc8586375716509b9a875847c0d97edb83",
+        "mensagem": "Os tokens de evidência foram vinculados à ART simulada e passaram a compor um laudo padronizado e auditável, pensado para acompanhar a CPR registrada (B3/CERC) e servir a credor, securitizadora e seguradora. Este laudo não é lastro jurídico da CPR e não constitui garantia."
+      }
+    },
+    {
+      "aviso_sintetico": "DADOS SINTÉTICOS DE EXEMPLO. Não representam um imóvel, um produtor, um profissional ou uma operação de crédito reais.",
+      "padrao": "soja-ok",
+      "talhoes_disponiveis": [
+        {
+          "chave": "soja-ok",
+          "id": "TALHAO-DEMO-001",
+          "nome": "Talhão Norte (exemplo sintético)",
+          "cultura": "soja"
+        },
+        {
+          "chave": "milho-alerta",
+          "id": "TALHAO-DEMO-002",
+          "nome": "Talhão Ribeirão (exemplo sintético com alertas)",
+          "cultura": "milho"
+        }
+      ],
+      "avaliacao": {
+        "aviso_sintetico": "DADOS SINTÉTICOS DE EXEMPLO. Não representam um imóvel, um produtor, um profissional ou uma operação de crédito reais.",
+        "aviso_token": "Token, neste sistema, é uma unidade estruturada de evidência (regra, fonte, data e resultado). Não é criptoativo e não serve para captar recursos.",
+        "versao_motor": "1.0.0",
+        "versao_regras": "1.0.0",
+        "talhao": {
+          "id": "TALHAO-DEMO-002",
+          "nome": "Talhão Ribeirão (exemplo sintético com alertas)",
+          "municipio_sintetico": "Santa Luz do Vale",
+          "uf_sintetica": "MT",
+          "area_ha": 8.0,
+          "cultura": "milho",
+          "ciclo": "safrinha",
+          "solo_textura": "arenosa",
+          "data_plantio": "2026-03-20",
+          "safra": "2025/2026"
+        },
+        "regras": [
+          {
+            "id": "L-CAR-01",
+            "nome": "Contenção do talhão no imóvel",
+            "fonte": "CAR",
+            "status": "atencao",
+            "valor_observado": {
+              "contido_no_imovel": true,
+              "fracao_fora": 0.015
+            },
+            "limiar": {
+              "fracao_fora_atencao": 0.0,
+              "fracao_fora_alerta": 0.02
+            },
+            "detalhe": "Há uma fração pequena do talhão fora do perímetro sintético do imóvel.",
+            "evidencias": [
+              "CAR-EXEMPLO-000002"
+            ]
+          },
+          {
+            "id": "L-CAR-02",
+            "nome": "Sobreposição com temas ambientais do CAR",
+            "fonte": "CAR",
+            "status": "atencao",
+            "valor_observado": {
+              "sobreposicao_app_ha": 0.6,
+              "sobreposicao_reserva_legal_ha": 0.0,
+              "fracao_sobreposta": 0.075
+            },
+            "limiar": {
+              "fracao_alerta": 0.1
+            },
+            "detalhe": "Há sobreposição com tema ambiental no cadastro sintético. O motor apenas registra o fato, sem juízo jurídico.",
+            "evidencias": [
+              "CAR-EXEMPLO-000002"
+            ]
+          },
+          {
+            "id": "L-MB-01",
+            "nome": "Classe de cobertura versus cultura declarada",
+            "fonte": "MapBiomas",
+            "status": "alerta",
+            "valor_observado": {
+              "classe_predominante": "pastagem",
+              "ano_recente": 2024
+            },
+            "limiar": {
+              "classe_esperada": "agricultura_anual"
+            },
+            "detalhe": "A classe predominante (pastagem) não é a esperada para a cultura (agricultura_anual).",
+            "evidencias": [
+              "MapBiomas 2024"
+            ]
+          },
+          {
+            "id": "L-MB-02",
+            "nome": "Mudança de cobertura no histórico",
+            "fonte": "MapBiomas",
+            "status": "atencao",
+            "valor_observado": {
+              "classes": [
+                "vegetacao_nativa",
+                "pastagem",
+                "pastagem"
+              ],
+              "mudancas": [
+                {
+                  "de": "vegetacao_nativa",
+                  "para": "pastagem",
+                  "ano": 2023
+                }
+              ]
+            },
+            "limiar": {
+              "alerta": "conversao de vegetacao nativa para agricultura"
+            },
+            "detalhe": "Há mudança de classe no histórico sintético, sem conversão nativa-agricultura detectada pela regra.",
+            "evidencias": [
+              "2022:vegetacao_nativa",
+              "2023:pastagem",
+              "2024:pastagem"
+            ]
+          },
+          {
+            "id": "L-S2-01",
+            "nome": "Série NDVI da safra",
+            "fonte": "Sentinel",
+            "status": "ok",
+            "valor_observado": {
+              "cenas_totais": 5,
+              "cenas_validas": 4,
+              "minimo_exigido": 4,
+              "ndvi_pico": 0.27,
+              "ndvi_medio": 0.235,
+              "primeira_cena": "2026-03-22",
+              "ultima_cena": "2026-05-09",
+              "serie": [
+                {
+                  "data": "2026-03-22",
+                  "ndvi": 0.22
+                },
+                {
+                  "data": "2026-04-07",
+                  "ndvi": 0.24
+                },
+                {
+                  "data": "2026-04-23",
+                  "ndvi": 0.27
+                },
+                {
+                  "data": "2026-05-09",
+                  "ndvi": 0.21
+                }
+              ]
+            },
+            "limiar": {
+              "cenas_validas_minimas": 4,
+              "nuvem_maxima": 0.3
+            },
+            "detalhe": "Série NDVI com 4 cenas válidas (mínimo 4). Pico 0.27.",
+            "evidencias": [
+              "2026-03-22:0.22",
+              "2026-04-07:0.24",
+              "2026-04-23:0.27",
+              "2026-05-09:0.21"
+            ]
+          },
+          {
+            "id": "L-S2-02",
+            "nome": "Consistência fenológica do NDVI",
+            "fonte": "Sentinel",
+            "status": "alerta",
+            "valor_observado": {
+              "ndvi_pico": 0.27,
+              "ndvi_max_apos_estabelecimento": 0.21,
+              "dias_estabelecimento": 35
+            },
+            "limiar": {
+              "dias_estabelecimento": 35,
+              "ndvi_estabelecido": 0.4,
+              "ndvi_pico_ok": 0.55
+            },
+            "detalhe": "O pico de NDVI (0.27) ficou abaixo do mínimo de estabelecimento (0.4), hipótese da demo.",
+            "evidencias": [
+              "2026-03-22:0.22",
+              "2026-04-07:0.24",
+              "2026-04-23:0.27",
+              "2026-05-09:0.21"
+            ]
+          },
+          {
+            "id": "L-S2-03",
+            "nome": "Qualidade da observação (nuvem e lacunas)",
+            "fonte": "Sentinel",
+            "status": "atencao",
+            "valor_observado": {
+              "cenas_validas": 4,
+              "cenas_totais": 5
+            },
+            "limiar": {
+              "minimo": 4,
+              "nuvem_maxima": 0.3
+            },
+            "detalhe": "Qualidade no limite: 4 cenas válidas, mínimo 4.",
+            "evidencias": [
+              "validas=4",
+              "totais=5"
+            ]
+          },
+          {
+            "id": "L-ZARC-01",
+            "nome": "Janela de plantio do ZARC",
+            "fonte": "ZARC",
+            "status": "alerta",
+            "valor_observado": {
+              "data_plantio": "2026-03-20",
+              "dentro_da_janela": false
+            },
+            "limiar": {
+              "janela_inicio": "2026-01-15",
+              "janela_fim": "2026-02-28"
+            },
+            "detalhe": "A data de plantio declarada (2026-03-20) está fora da janela sintética 2026-01-15 a 2026-02-28.",
+            "evidencias": [
+              "PORTARIA-ZARC-EXEMPLO-002/2026"
+            ]
+          },
+          {
+            "id": "L-ZARC-02",
+            "nome": "Classe de risco climático do ZARC",
+            "fonte": "ZARC",
+            "status": "alerta",
+            "valor_observado": {
+              "classe_risco": "40"
+            },
+            "limiar": {
+              "classes_possiveis": [
+                "20",
+                "30",
+                "40"
+              ]
+            },
+            "detalhe": "Classe de risco climático sintética 40 (mais alta na demo).",
+            "evidencias": [
+              "PORTARIA-ZARC-EXEMPLO-002/2026"
+            ]
+          },
+          {
+            "id": "L-INT-01",
+            "nome": "Consistência cruzada das evidências",
+            "fonte": "Integração",
+            "status": "alerta",
+            "valor_observado": {
+              "contagem": {
+                "ok": 1,
+                "atencao": 4,
+                "alerta": 4,
+                "inconclusivo": 0
+              },
+              "conflito_zarc_ok_ndvi_alerta": false
+            },
+            "limiar": null,
+            "detalhe": "Há pelo menos um alerta em outra regra. O pacote não pode ser apresentado como monótono.",
+            "evidencias": [
+              "L-CAR-01",
+              "L-CAR-02",
+              "L-MB-01",
+              "L-MB-02",
+              "L-S2-01",
+              "L-S2-02",
+              "L-S2-03",
+              "L-ZARC-01",
+              "L-ZARC-02"
+            ]
+          }
+        ],
+        "produtividade": {
+          "status": "calculado",
+          "unidade": "sc/ha",
+          "produtividade_sc_ha": 33.6,
+          "producao_total_sc": 268.8,
+          "area_ha": 8.0,
+          "ndvi_pico": 0.27,
+          "valor_bruto_antes_do_recorte": 33.6,
+          "formula": "produtividade_sc_ha = base + fator_ndvi * ndvi_pico, com recorte [minimo, maximo]",
+          "parametros_hipotese": {
+            "base": 12.0,
+            "fator_ndvi": 80.0,
+            "minimo": 8.0,
+            "maximo": 140.0,
+            "unidade": "sc/ha"
+          },
+          "aviso": "Hipótese de engenharia da demo, não é coeficiente agronômico oficial nem garantia de safra."
+        },
+        "risco": {
+          "pontos": 100,
+          "classe": "alto",
+          "composicao": [
+            {
+              "origem": "ZARC classe 40",
+              "pontos": 45
+            },
+            {
+              "origem": "L-CAR-01",
+              "pontos": 8,
+              "status": "atencao"
+            },
+            {
+              "origem": "L-CAR-02",
+              "pontos": 8,
+              "status": "atencao"
+            },
+            {
+              "origem": "L-MB-01",
+              "pontos": 20,
+              "status": "alerta"
+            },
+            {
+              "origem": "L-MB-02",
+              "pontos": 8,
+              "status": "atencao"
+            },
+            {
+              "origem": "L-S2-02",
+              "pontos": 20,
+              "status": "alerta"
+            },
+            {
+              "origem": "L-S2-03",
+              "pontos": 8,
+              "status": "atencao"
+            },
+            {
+              "origem": "L-ZARC-01",
+              "pontos": 20,
+              "status": "alerta"
+            },
+            {
+              "origem": "L-ZARC-02",
+              "pontos": 20,
+              "status": "alerta"
+            }
+          ],
+          "faixas": {
+            "baixo": "[0, 25)",
+            "moderado": "[25, 50)",
+            "alto": "[50, 100]"
+          },
+          "aviso": "Escala da demo, hipótese de engenharia. Não é rating de crédito nem prêmio de seguro."
+        },
+        "tokens": [
+          {
+            "tipo": "unidade_de_evidencia",
+            "aviso": "Token, neste sistema, é uma unidade estruturada de evidência (regra, fonte, data e resultado). Não é criptoativo e não serve para captar recursos.",
+            "talhao_id": "TALHAO-DEMO-002",
+            "regra": "L-CAR-01",
+            "fonte": "CAR",
+            "status": "atencao",
+            "valor_observado": {
+              "contido_no_imovel": true,
+              "fracao_fora": 0.015
+            },
+            "versao_regras": "1.0.0",
+            "id": "EVD-TALHAO-DEMO-002-L-CAR-01",
+            "detalhe": "Há uma fração pequena do talhão fora do perímetro sintético do imóvel.",
+            "hash": "1e5c63b1fb25bf5d8c0f8cfbf5ac09512c42b9f59e3e54ab2bcc86de67fcc612"
+          },
+          {
+            "tipo": "unidade_de_evidencia",
+            "aviso": "Token, neste sistema, é uma unidade estruturada de evidência (regra, fonte, data e resultado). Não é criptoativo e não serve para captar recursos.",
+            "talhao_id": "TALHAO-DEMO-002",
+            "regra": "L-CAR-02",
+            "fonte": "CAR",
+            "status": "atencao",
+            "valor_observado": {
+              "sobreposicao_app_ha": 0.6,
+              "sobreposicao_reserva_legal_ha": 0.0,
+              "fracao_sobreposta": 0.075
+            },
+            "versao_regras": "1.0.0",
+            "id": "EVD-TALHAO-DEMO-002-L-CAR-02",
+            "detalhe": "Há sobreposição com tema ambiental no cadastro sintético. O motor apenas registra o fato, sem juízo jurídico.",
+            "hash": "6a3134644bf103fbea522b7e27843bbffdafce42319fa85949b2772613e59568"
+          },
+          {
+            "tipo": "unidade_de_evidencia",
+            "aviso": "Token, neste sistema, é uma unidade estruturada de evidência (regra, fonte, data e resultado). Não é criptoativo e não serve para captar recursos.",
+            "talhao_id": "TALHAO-DEMO-002",
+            "regra": "L-MB-01",
+            "fonte": "MapBiomas",
+            "status": "alerta",
+            "valor_observado": {
+              "classe_predominante": "pastagem",
+              "ano_recente": 2024
+            },
+            "versao_regras": "1.0.0",
+            "id": "EVD-TALHAO-DEMO-002-L-MB-01",
+            "detalhe": "A classe predominante (pastagem) não é a esperada para a cultura (agricultura_anual).",
+            "hash": "6b77426ca04a6e0bba750e71ca0d1391698b4085f79fd6dcd83dc51a757bf73f"
+          },
+          {
+            "tipo": "unidade_de_evidencia",
+            "aviso": "Token, neste sistema, é uma unidade estruturada de evidência (regra, fonte, data e resultado). Não é criptoativo e não serve para captar recursos.",
+            "talhao_id": "TALHAO-DEMO-002",
+            "regra": "L-MB-02",
+            "fonte": "MapBiomas",
+            "status": "atencao",
+            "valor_observado": {
+              "classes": [
+                "vegetacao_nativa",
+                "pastagem",
+                "pastagem"
+              ],
+              "mudancas": [
+                {
+                  "de": "vegetacao_nativa",
+                  "para": "pastagem",
+                  "ano": 2023
+                }
+              ]
+            },
+            "versao_regras": "1.0.0",
+            "id": "EVD-TALHAO-DEMO-002-L-MB-02",
+            "detalhe": "Há mudança de classe no histórico sintético, sem conversão nativa-agricultura detectada pela regra.",
+            "hash": "087d6a6857de1a1a6d48459ea0e467d9dd1645ad1c14fa92b74e1258fe0a0c97"
+          },
+          {
+            "tipo": "unidade_de_evidencia",
+            "aviso": "Token, neste sistema, é uma unidade estruturada de evidência (regra, fonte, data e resultado). Não é criptoativo e não serve para captar recursos.",
+            "talhao_id": "TALHAO-DEMO-002",
+            "regra": "L-S2-01",
+            "fonte": "Sentinel",
+            "status": "ok",
+            "valor_observado": {
+              "cenas_totais": 5,
+              "cenas_validas": 4,
+              "minimo_exigido": 4,
+              "ndvi_pico": 0.27,
+              "ndvi_medio": 0.235,
+              "primeira_cena": "2026-03-22",
+              "ultima_cena": "2026-05-09",
+              "serie": [
+                {
+                  "data": "2026-03-22",
+                  "ndvi": 0.22
+                },
+                {
+                  "data": "2026-04-07",
+                  "ndvi": 0.24
+                },
+                {
+                  "data": "2026-04-23",
+                  "ndvi": 0.27
+                },
+                {
+                  "data": "2026-05-09",
+                  "ndvi": 0.21
+                }
+              ]
+            },
+            "versao_regras": "1.0.0",
+            "id": "EVD-TALHAO-DEMO-002-L-S2-01",
+            "detalhe": "Série NDVI com 4 cenas válidas (mínimo 4). Pico 0.27.",
+            "hash": "076728868806a07034249979a94b4d6160737d486b14305f024ece5564081137"
+          },
+          {
+            "tipo": "unidade_de_evidencia",
+            "aviso": "Token, neste sistema, é uma unidade estruturada de evidência (regra, fonte, data e resultado). Não é criptoativo e não serve para captar recursos.",
+            "talhao_id": "TALHAO-DEMO-002",
+            "regra": "L-S2-02",
+            "fonte": "Sentinel",
+            "status": "alerta",
+            "valor_observado": {
+              "ndvi_pico": 0.27,
+              "ndvi_max_apos_estabelecimento": 0.21,
+              "dias_estabelecimento": 35
+            },
+            "versao_regras": "1.0.0",
+            "id": "EVD-TALHAO-DEMO-002-L-S2-02",
+            "detalhe": "O pico de NDVI (0.27) ficou abaixo do mínimo de estabelecimento (0.4), hipótese da demo.",
+            "hash": "0f4932b4bde032150216b1a800a2de83b292b45c21507080f02f5425310c37e9"
+          },
+          {
+            "tipo": "unidade_de_evidencia",
+            "aviso": "Token, neste sistema, é uma unidade estruturada de evidência (regra, fonte, data e resultado). Não é criptoativo e não serve para captar recursos.",
+            "talhao_id": "TALHAO-DEMO-002",
+            "regra": "L-S2-03",
+            "fonte": "Sentinel",
+            "status": "atencao",
+            "valor_observado": {
+              "cenas_validas": 4,
+              "cenas_totais": 5
+            },
+            "versao_regras": "1.0.0",
+            "id": "EVD-TALHAO-DEMO-002-L-S2-03",
+            "detalhe": "Qualidade no limite: 4 cenas válidas, mínimo 4.",
+            "hash": "df8d0d634b61551c11e8a51c7826f8395d83efe9c9a3e8bc78f34d4454193664"
+          },
+          {
+            "tipo": "unidade_de_evidencia",
+            "aviso": "Token, neste sistema, é uma unidade estruturada de evidência (regra, fonte, data e resultado). Não é criptoativo e não serve para captar recursos.",
+            "talhao_id": "TALHAO-DEMO-002",
+            "regra": "L-ZARC-01",
+            "fonte": "ZARC",
+            "status": "alerta",
+            "valor_observado": {
+              "data_plantio": "2026-03-20",
+              "dentro_da_janela": false
+            },
+            "versao_regras": "1.0.0",
+            "id": "EVD-TALHAO-DEMO-002-L-ZARC-01",
+            "detalhe": "A data de plantio declarada (2026-03-20) está fora da janela sintética 2026-01-15 a 2026-02-28.",
+            "hash": "f10102de09cd7be73a441696b8e2a93cfc68f0a8463c399444a634fc73a33a79"
+          },
+          {
+            "tipo": "unidade_de_evidencia",
+            "aviso": "Token, neste sistema, é uma unidade estruturada de evidência (regra, fonte, data e resultado). Não é criptoativo e não serve para captar recursos.",
+            "talhao_id": "TALHAO-DEMO-002",
+            "regra": "L-ZARC-02",
+            "fonte": "ZARC",
+            "status": "alerta",
+            "valor_observado": {
+              "classe_risco": "40"
+            },
+            "versao_regras": "1.0.0",
+            "id": "EVD-TALHAO-DEMO-002-L-ZARC-02",
+            "detalhe": "Classe de risco climático sintética 40 (mais alta na demo).",
+            "hash": "cc8943ed6e22ad25098824987497cbddbee8d23805498fe29cb90b791ee4e6fb"
+          },
+          {
+            "tipo": "unidade_de_evidencia",
+            "aviso": "Token, neste sistema, é uma unidade estruturada de evidência (regra, fonte, data e resultado). Não é criptoativo e não serve para captar recursos.",
+            "talhao_id": "TALHAO-DEMO-002",
+            "regra": "L-INT-01",
+            "fonte": "Integração",
+            "status": "alerta",
+            "valor_observado": {
+              "contagem": {
+                "ok": 1,
+                "atencao": 4,
+                "alerta": 4,
+                "inconclusivo": 0
+              },
+              "conflito_zarc_ok_ndvi_alerta": false
+            },
+            "versao_regras": "1.0.0",
+            "id": "EVD-TALHAO-DEMO-002-L-INT-01",
+            "detalhe": "Há pelo menos um alerta em outra regra. O pacote não pode ser apresentado como monótono.",
+            "hash": "99e0fc156bd7afc4e033cdfcf3df16f6523de3b67822c0714f775035141a8458"
+          }
+        ],
+        "grafo": {
+          "nos": [
+            {
+              "id": "src-car",
+              "rotulo": "CAR / SICAR",
+              "tipo": "fonte",
+              "fonte": "CAR"
+            },
+            {
+              "id": "src-mapbiomas",
+              "rotulo": "MapBiomas",
+              "tipo": "fonte",
+              "fonte": "MapBiomas"
+            },
+            {
+              "id": "src-sentinel",
+              "rotulo": "Sentinel / NDVI",
+              "tipo": "fonte",
+              "fonte": "Sentinel"
+            },
+            {
+              "id": "src-zarc",
+              "rotulo": "ZARC",
+              "tipo": "fonte",
+              "fonte": "ZARC"
+            },
+            {
+              "id": "reg-L-CAR-01",
+              "rotulo": "L-CAR-01",
+              "tipo": "regra",
+              "fonte": "CAR",
+              "status": "atencao",
+              "nome": "Contenção do talhão no imóvel"
+            },
+            {
+              "id": "reg-L-CAR-02",
+              "rotulo": "L-CAR-02",
+              "tipo": "regra",
+              "fonte": "CAR",
+              "status": "atencao",
+              "nome": "Sobreposição com temas ambientais do CAR"
+            },
+            {
+              "id": "reg-L-MB-01",
+              "rotulo": "L-MB-01",
+              "tipo": "regra",
+              "fonte": "MapBiomas",
+              "status": "alerta",
+              "nome": "Classe de cobertura versus cultura declarada"
+            },
+            {
+              "id": "reg-L-MB-02",
+              "rotulo": "L-MB-02",
+              "tipo": "regra",
+              "fonte": "MapBiomas",
+              "status": "atencao",
+              "nome": "Mudança de cobertura no histórico"
+            },
+            {
+              "id": "reg-L-S2-01",
+              "rotulo": "L-S2-01",
+              "tipo": "regra",
+              "fonte": "Sentinel",
+              "status": "ok",
+              "nome": "Série NDVI da safra"
+            },
+            {
+              "id": "reg-L-S2-02",
+              "rotulo": "L-S2-02",
+              "tipo": "regra",
+              "fonte": "Sentinel",
+              "status": "alerta",
+              "nome": "Consistência fenológica do NDVI"
+            },
+            {
+              "id": "reg-L-S2-03",
+              "rotulo": "L-S2-03",
+              "tipo": "regra",
+              "fonte": "Sentinel",
+              "status": "atencao",
+              "nome": "Qualidade da observação (nuvem e lacunas)"
+            },
+            {
+              "id": "reg-L-ZARC-01",
+              "rotulo": "L-ZARC-01",
+              "tipo": "regra",
+              "fonte": "ZARC",
+              "status": "alerta",
+              "nome": "Janela de plantio do ZARC"
+            },
+            {
+              "id": "reg-L-ZARC-02",
+              "rotulo": "L-ZARC-02",
+              "tipo": "regra",
+              "fonte": "ZARC",
+              "status": "alerta",
+              "nome": "Classe de risco climático do ZARC"
+            },
+            {
+              "id": "reg-L-INT-01",
+              "rotulo": "L-INT-01",
+              "tipo": "regra",
+              "fonte": "Integração",
+              "status": "alerta",
+              "nome": "Consistência cruzada das evidências"
+            },
+            {
+              "id": "conc-prod",
+              "rotulo": "Produtividade",
+              "tipo": "conclusao"
+            },
+            {
+              "id": "conc-risco",
+              "rotulo": "Risco",
+              "tipo": "conclusao"
+            },
+            {
+              "id": "conc-lastro",
+              "rotulo": "Laudo que acompanha a CPR",
+              "tipo": "conclusao"
+            }
+          ],
+          "arestas": [
+            {
+              "de": "src-car",
+              "para": "reg-L-CAR-01"
+            },
+            {
+              "de": "src-car",
+              "para": "reg-L-CAR-02"
+            },
+            {
+              "de": "src-mapbiomas",
+              "para": "reg-L-MB-01"
+            },
+            {
+              "de": "src-mapbiomas",
+              "para": "reg-L-MB-02"
+            },
+            {
+              "de": "src-sentinel",
+              "para": "reg-L-S2-01"
+            },
+            {
+              "de": "src-sentinel",
+              "para": "reg-L-S2-02"
+            },
+            {
+              "de": "src-sentinel",
+              "para": "reg-L-S2-03"
+            },
+            {
+              "de": "src-zarc",
+              "para": "reg-L-ZARC-01"
+            },
+            {
+              "de": "src-zarc",
+              "para": "reg-L-ZARC-02"
+            },
+            {
+              "de": "reg-L-CAR-01",
+              "para": "reg-L-INT-01"
+            },
+            {
+              "de": "reg-L-CAR-02",
+              "para": "reg-L-INT-01"
+            },
+            {
+              "de": "reg-L-MB-01",
+              "para": "reg-L-INT-01"
+            },
+            {
+              "de": "reg-L-MB-02",
+              "para": "reg-L-INT-01"
+            },
+            {
+              "de": "reg-L-S2-01",
+              "para": "reg-L-INT-01"
+            },
+            {
+              "de": "reg-L-S2-02",
+              "para": "reg-L-INT-01"
+            },
+            {
+              "de": "reg-L-S2-03",
+              "para": "reg-L-INT-01"
+            },
+            {
+              "de": "reg-L-ZARC-01",
+              "para": "reg-L-INT-01"
+            },
+            {
+              "de": "reg-L-ZARC-02",
+              "para": "reg-L-INT-01"
+            },
+            {
+              "de": "reg-L-CAR-01",
+              "para": "conc-risco"
+            },
+            {
+              "de": "reg-L-CAR-01",
+              "para": "conc-lastro"
+            },
+            {
+              "de": "reg-L-CAR-02",
+              "para": "conc-risco"
+            },
+            {
+              "de": "reg-L-CAR-02",
+              "para": "conc-lastro"
+            },
+            {
+              "de": "reg-L-MB-01",
+              "para": "conc-lastro"
+            },
+            {
+              "de": "reg-L-MB-02",
+              "para": "conc-lastro"
+            },
+            {
+              "de": "reg-L-S2-01",
+              "para": "conc-prod"
+            },
+            {
+              "de": "reg-L-S2-01",
+              "para": "conc-lastro"
+            },
+            {
+              "de": "reg-L-S2-02",
+              "para": "conc-prod"
+            },
+            {
+              "de": "reg-L-S2-02",
+              "para": "conc-risco"
+            },
+            {
+              "de": "reg-L-S2-02",
+              "para": "conc-lastro"
+            },
+            {
+              "de": "reg-L-S2-03",
+              "para": "conc-prod"
+            },
+            {
+              "de": "reg-L-S2-03",
+              "para": "conc-lastro"
+            },
+            {
+              "de": "reg-L-ZARC-01",
+              "para": "conc-risco"
+            },
+            {
+              "de": "reg-L-ZARC-01",
+              "para": "conc-lastro"
+            },
+            {
+              "de": "reg-L-ZARC-02",
+              "para": "conc-risco"
+            },
+            {
+              "de": "reg-L-ZARC-02",
+              "para": "conc-lastro"
+            },
+            {
+              "de": "reg-L-INT-01",
+              "para": "conc-risco"
+            },
+            {
+              "de": "reg-L-INT-01",
+              "para": "conc-lastro"
+            },
+            {
+              "de": "conc-prod",
+              "para": "conc-lastro"
+            },
+            {
+              "de": "conc-risco",
+              "para": "conc-lastro"
+            }
+          ]
+        },
+        "completude": {
+          "regras_total": 10,
+          "regras_concluidas": 10,
+          "fracao": 1.0
+        },
+        "hash_pacote": "50d7f7f3e5c2ebe95ea718e7ce4fbff50b98f5c2ac9e150009c14aff13aabb75"
+      },
+      "laudo": {
+        "chave": "milho-alerta",
+        "arquivo": "milho-alerta.md",
+        "origem": "arquivo_estatico",
+        "aviso": "Este texto foi redigido previamente por um modelo de linguagem a partir do pacote de evidências do motor determinístico e gravado em arquivo. A demo não chama API de linguagem. Todos os números vêm do motor.",
+        "texto": "> **Dados sintéticos de exemplo.** Não há imóvel, produtor ou profissional reais. Este rascunho foi redigido por um modelo de linguagem somente a partir do pacote do motor determinístico. Todos os números da análise do talhão vêm do motor. A IA não decide.\n\n# Rascunho de laudo de monitoramento por talhão\n\n## Finalidade\n\nSegundo o enquadramento regulatório informado para este rascunho, o monitoramento por satélite é obrigatório no crédito rural acima de 300 ha desde março de 2026, conforme a Resolução CMN 5.267. Falta um laudo padronizado e auditável por talhão, com responsabilidade profissional formalizada por Anotação de Responsabilidade Técnica (ART).\n\nO laudo foi concebido para acompanhar a CPR registrada (B3/CERC) e servir de apoio à análise do credor, da securitizadora e da seguradora. **O laudo não é lastro jurídico da CPR e não constitui garantia.**\n\n## Identificação do talhão\n\n`TALHAO-DEMO-002` · Talhão Ribeirão (exemplo sintético com alertas) · Santa Luz do Vale, MT (município sintético). Área de **8,0 ha**, cultivada com milho safrinha em solo de textura arenosa. Plantio declarado em **2026-03-20**, safra **2025/2026**.\n\n## Resultados do motor\n\n- `L-CAR-01` · `atencao` · CAR. Uma fração de 0,015 do talhão fica fora do perímetro sintético do imóvel. O campo `contido_no_imovel` consta como `true`.\n- `L-CAR-02` · `atencao` · CAR. O cadastro sintético registra 0,6 ha de sobreposição com Área de Preservação Permanente (APP) e 0,0 ha com Reserva Legal. O motor registra a sobreposição sem emitir juízo jurídico.\n- `L-MB-01` · `alerta` · MapBiomas. Em 2024, a classe predominante foi `pastagem`. A classe esperada para a cultura declarada era `agricultura_anual`.\n- `L-MB-02` · `atencao` · MapBiomas. O histórico sintético registra mudança de `vegetacao_nativa` para `pastagem` em 2023. A regra não detectou conversão de vegetação nativa para agricultura.\n- `L-S2-01` · `ok` · Sentinel. A série de NDVI tem 4 cenas válidas de 5, atingindo o mínimo exigido de 4. Entre 2026-03-22 e 2026-05-09, a média foi 0,235 e o pico foi 0,27.\n- `L-S2-02` · `alerta` · Sentinel. O pico de NDVI de 0,27 ficou abaixo do limiar de estabelecimento de 0,4 adotado na demo.\n- `L-S2-03` · `atencao` · Sentinel. A qualidade de observação ficou no limite, com 4 cenas válidas, exatamente o mínimo exigido.\n- `L-ZARC-01` · `alerta` · ZARC. O plantio declarado em 2026-03-20 está fora da janela sintética de 2026-01-15 a 2026-02-28.\n- `L-ZARC-02` · `alerta` · ZARC. Classe sintética de risco climático 40, a mais alta da demo.\n- `L-INT-01` · `alerta` · Integração. A checagem cruzada identificou alertas nas regras individuais. A contagem registra 1 `ok`, 4 `atencao`, 4 `alerta` e 0 `inconclusivo`.\n\nO pacote registra **10 de 10 regras concluídas**.\n\n## Produtividade e risco\n\n**Produtividade (`calculado`).** O motor aplica `base + fator_ndvi × NDVI de pico`, com recorte entre o mínimo e o máximo. Com base 12,0, fator 80,0 e pico 0,27, o valor bruto foi **33,6 sc/ha**. O recorte de 8,0 a 140,0 sc/ha manteve o resultado. A produção total estimada foi **268,8 sc**.\n\n**Risco.** A pontuação registrada corresponde à soma das contribuições até o teto de 100 pontos. A classe 40 do ZARC contribui com 45 pontos. As regras `L-CAR-01`, `L-CAR-02`, `L-MB-02` e `L-S2-03` contribuem com 8 pontos cada. As regras `L-MB-01`, `L-S2-02`, `L-ZARC-01` e `L-ZARC-02` contribuem com 20 pontos cada. O motor registrou **100 pontos**, classe **alto**, faixa `[50, 100]`.\n\nA produtividade e a pontuação de risco são hipóteses de engenharia da demo, sem valor de coeficiente agronômico oficial, garantia de safra, rating de crédito ou prêmio de seguro.\n\n## Rastreabilidade e responsabilidade\n\nToken significa unidade de evidência, não criptoativo.\n\n`hash_pacote` `50d7f7f3e5c2ebe95ea718e7ce4fbff50b98f5c2ac9e150009c14aff13aabb75`\n\nNa operação real, a emissão da ART cabe a um engenheiro agrônomo com registro no CREA. Nesta demo, qualquer assinatura é simulada.\n"
+      },
+      "lastro_simulado": {
+        "tipo": "laudo_que_acompanha_cpr",
+        "nao_e_criptoativo": true,
+        "nao_e_lastro_juridico": true,
+        "aviso": "Token, neste sistema, é uma unidade estruturada de evidência (regra, fonte, data e resultado). Não é criptoativo e não serve para captar recursos. O laudo acompanha a CPR registrada e não é lastro jurídico do título.",
+        "talhao_id": "TALHAO-DEMO-002",
+        "hash_pacote": "50d7f7f3e5c2ebe95ea718e7ce4fbff50b98f5c2ac9e150009c14aff13aabb75",
+        "tokens": [
+          {
+            "id": "EVD-TALHAO-DEMO-002-L-CAR-01",
+            "hash": "1e5c63b1fb25bf5d8c0f8cfbf5ac09512c42b9f59e3e54ab2bcc86de67fcc612",
+            "regra": "L-CAR-01",
+            "status": "atencao"
+          },
+          {
+            "id": "EVD-TALHAO-DEMO-002-L-CAR-02",
+            "hash": "6a3134644bf103fbea522b7e27843bbffdafce42319fa85949b2772613e59568",
+            "regra": "L-CAR-02",
+            "status": "atencao"
+          },
+          {
+            "id": "EVD-TALHAO-DEMO-002-L-MB-01",
+            "hash": "6b77426ca04a6e0bba750e71ca0d1391698b4085f79fd6dcd83dc51a757bf73f",
+            "regra": "L-MB-01",
+            "status": "alerta"
+          },
+          {
+            "id": "EVD-TALHAO-DEMO-002-L-MB-02",
+            "hash": "087d6a6857de1a1a6d48459ea0e467d9dd1645ad1c14fa92b74e1258fe0a0c97",
+            "regra": "L-MB-02",
+            "status": "atencao"
+          },
+          {
+            "id": "EVD-TALHAO-DEMO-002-L-S2-01",
+            "hash": "076728868806a07034249979a94b4d6160737d486b14305f024ece5564081137",
+            "regra": "L-S2-01",
+            "status": "ok"
+          },
+          {
+            "id": "EVD-TALHAO-DEMO-002-L-S2-02",
+            "hash": "0f4932b4bde032150216b1a800a2de83b292b45c21507080f02f5425310c37e9",
+            "regra": "L-S2-02",
+            "status": "alerta"
+          },
+          {
+            "id": "EVD-TALHAO-DEMO-002-L-S2-03",
+            "hash": "df8d0d634b61551c11e8a51c7826f8395d83efe9c9a3e8bc78f34d4454193664",
+            "regra": "L-S2-03",
+            "status": "atencao"
+          },
+          {
+            "id": "EVD-TALHAO-DEMO-002-L-ZARC-01",
+            "hash": "f10102de09cd7be73a441696b8e2a93cfc68f0a8463c399444a634fc73a33a79",
+            "regra": "L-ZARC-01",
+            "status": "alerta"
+          },
+          {
+            "id": "EVD-TALHAO-DEMO-002-L-ZARC-02",
+            "hash": "cc8943ed6e22ad25098824987497cbddbee8d23805498fe29cb90b791ee4e6fb",
+            "regra": "L-ZARC-02",
+            "status": "alerta"
+          },
+          {
+            "id": "EVD-TALHAO-DEMO-002-L-INT-01",
+            "hash": "99e0fc156bd7afc4e033cdfcf3df16f6523de3b67822c0714f775035141a8458",
+            "regra": "L-INT-01",
+            "status": "alerta"
+          }
+        ],
+        "produtividade_sc_ha": 33.6,
+        "risco_pontos": 100,
+        "art": {
+          "aviso": "ART SIMULADA. Não há responsabilidade técnica real. Nome, CREA e número são fictícios.",
+          "simulada": true,
+          "numero_sintetico": "ART-TALHAO-DEMO-002-2026",
+          "profissional_sintetico": "Ana Souza (agrônoma sintético)",
+          "crea_sintetico": "CREA-GO 000000/D (sintético)",
+          "parecer": "Revisei o pacote de evidências sintéticas deste talhão de exemplo e concordo com o registro das regras, apenas para esta demonstração.",
+          "data_assinatura": "2026-11-30",
+          "hash_pacote": "50d7f7f3e5c2ebe95ea718e7ce4fbff50b98f5c2ac9e150009c14aff13aabb75"
+        },
+        "hash_lastro": "a8529ffb5c45e8d0265f2997705efb7fa3f50a8e5f42e176efa53ce9e72e9ed8",
+        "mensagem": "Os tokens de evidência foram vinculados à ART simulada e passaram a compor um laudo padronizado e auditável, pensado para acompanhar a CPR registrada (B3/CERC) e servir a credor, securitizadora e seguradora. Este laudo não é lastro jurídico da CPR e não constitui garantia."
+      }
+    }
+  ]
+}
